@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfólio | EntraAí 360</title>
+<meta name="description" content="Tours virtuais 360° já feitos pela EntraAí 360 em São José do Rio Preto e região. Entre e passeie pelos imóveis.">
+<meta property="og:title" content="Portfólio | EntraAí 360">
+<meta property="og:description" content="Entra aí: conheça os imóveis que já colocamos em 360°.">
+<meta name="theme-color" content="#22252A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 80'%3E%3Cpath d='M8 78V14Q8 6 16 6h32q8 0 8 8v64' fill='none' stroke='%2322252A' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M56 12 34 20v58l22-4z' fill='%23B5471F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap">
+<style>
+:root{
+  --telha:#B5471F; --telha-clara:#E07A4F; --grafite:#22252A; --cal:#F5EFE6;
+  --madeira:#8A5A36; --jardim:#3F5B45; --janela:#DCE6EA; --sub:#4A4640; --sub2:#6A5E52;
+  --f-marca:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-texto:"Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cal);color:var(--grafite);font-family:var(--f-texto);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
+h1,h2,h3{font-family:var(--f-marca);line-height:1.08;letter-spacing:-.02em;margin:0}
+.ai{color:var(--telha)}
+
+/* Topo (igual à home) */
+.topo{position:sticky;top:0;z-index:10;background:rgba(245,239,230,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(34,37,42,.08)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 23px/1 var(--f-marca);letter-spacing:-.02em}
+.marca svg{width:26px;height:32px}
+.marca small{font:500 13px/1 var(--f-marca);color:var(--sub2);margin-left:2px}
+.menu{display:flex;align-items:center;gap:22px;font-weight:500;font-size:15px}
+.menu a{text-decoration:none}
+.menu a:not(.btn):hover,.menu a[aria-current="page"]{color:var(--telha)}
+.menu a[aria-current="page"]{font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--telha);color:var(--cal);font-weight:700;font-size:15px;
+  padding:12px 20px;border-radius:999px;text-decoration:none;transition:transform .15s,background .15s;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{background:#9C3C19;transform:translateY(-1px)}
+.btn.claro{background:transparent;color:var(--grafite);box-shadow:inset 0 0 0 2px var(--grafite)}
+.btn.claro:hover{background:var(--grafite);color:var(--cal)}
+@media (max-width:720px){.menu a:not(.btn):not(.fixo){display:none}.topo .btn{padding:10px 16px}.menu{gap:14px}}
+
+/* Cabeçalho da página */
+.cab{padding:48px 0 20px}
+.selo{display:inline-flex;align-items:center;gap:8px;background:var(--janela);font-weight:700;font-size:13px;padding:7px 13px;border-radius:999px;margin-bottom:16px}
+.selo i{width:8px;height:8px;border-radius:50%;background:var(--jardim);display:block}
+.cab h1{font-size:clamp(34px,5.5vw,56px);font-weight:800}
+.cab p{font-size:18px;color:var(--sub);max-width:600px;margin:14px 0 0}
+
+/* Player */
+.player{padding:20px 0 8px}
+.player-cab{display:flex;align-items:end;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;margin-bottom:14px}
+.player-cab h2{font-size:clamp(24px,3.4vw,32px)}
+.player-cab p{margin:4px 0 0;color:var(--sub2);font-size:15px}
+.moldura{position:relative;border-radius:22px;overflow:hidden;background:var(--grafite);box-shadow:0 30px 60px -30px rgba(34,37,42,.55);aspect-ratio:16/9}
+.moldura iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (max-width:720px){.moldura{aspect-ratio:4/5;border-radius:16px}}
+
+/* Lista de tours */
+.lista{padding:48px 0 24px}
+.lista h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:18px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;list-style:none;margin:0;padding:0}
+.imovel{background:#fff;border-radius:18px;overflow:hidden;border:2px solid transparent;box-shadow:0 1px 0 rgba(34,37,42,.07);transition:border-color .2s,transform .2s;display:flex;flex-direction:column}
+.imovel:hover{transform:translateY(-2px)}
+.imovel[data-ativo="true"]{border-color:var(--telha)}
+.imovel .capa{position:relative;aspect-ratio:16/10;background:var(--janela);overflow:hidden}
+.imovel .capa img{width:100%;height:100%;object-fit:cover}
+.imovel .capa span{position:absolute;left:12px;top:12px;background:rgba(34,37,42,.75);color:var(--cal);font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;backdrop-filter:blur(4px)}
+.imovel[data-ativo="true"] .capa span{background:var(--telha)}
+.imovel .corpo{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.imovel h3{font-size:21px;font-weight:800}
+.imovel .info{margin:0;color:var(--sub2);font-size:14px}
+.imovel .comodos{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.imovel .comodos li{background:var(--cal);font-size:12.5px;padding:4px 9px;border-radius:999px;color:var(--sub)}
+.imovel .acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.imovel .acoes .btn{font-size:14px;padding:10px 16px}
+
+/* Chamada */
+.chamada{padding:56px 0 72px}
+.caixa{background:var(--grafite);color:var(--cal);border-radius:26px;padding:clamp(28px,5vw,52px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.caixa h2{font-size:clamp(26px,3.8vw,38px);font-weight:800}
+.caixa h2 .ai{color:var(--telha-clara)}
+.caixa p{margin:8px 0 0;color:#CFC6BA}
+
+footer{padding:28px 0 calc(32px + env(safe-area-inset-bottom));color:var(--sub2);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--telha)}
+:focus-visible{outline:3px solid var(--telha);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.imovel{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../" aria-label="EntraAí 360, início">
+      <svg viewBox="0 0 64 80" aria-hidden="true"><path d="M8 78V14Q8 6 16 6h32q8 0 8 8v64" fill="none" stroke="#22252A" stroke-width="6" stroke-linecap="round"/><path d="M56 12 34 20v58l22-4z" fill="#B5471F"/><circle cx="39" cy="48" r="2.6" fill="#F5EFE6"/></svg>
+      <span>Entra<span class="ai">Aí</span><small>360°</small></span>
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="../">Início</a>
+      <a class="fixo" href="./" aria-current="page">Portfólio</a>
+      <a href="../#como-funciona">Como funciona</a>
+      <a class="btn" href="https://wa.me/5517997840585?text=Ol%C3%A1!%20Vi%20o%20portf%C3%B3lio%20e%20quero%20um%20or%C3%A7amento%20de%20tour%20360%C2%B0." target="_blank" rel="noopener">Pedir orçamento</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="cab">
+    <div class="wrap">
+      <span class="selo"><i></i>Portfólio</span>
+      <h1>Imóveis que já <span class="ai">abriram a porta.</span></h1>
+      <p>Escolha um imóvel, entre e dê uma volta pelos cômodos. É assim que o seu cliente vai conhecer o seu imóvel.</p>
+    </div>
+  </section>
+
+  <section class="player" aria-labelledby="tit-player">
+    <div class="wrap">
+      <div class="player-cab">
+        <div>
+          <h2 id="tit-player">Nova Residence 135</h2>
+          <p id="sub-player">Apartamento · 7 ambientes</p>
+        </div>
+        <a class="btn claro" id="tela-cheia" href="../tours/nova-residence-135/" target="_blank" rel="noopener">Abrir em tela cheia</a>
+      </div>
+      <div class="moldura">
+        <iframe id="tela" src="../tours/nova-residence-135/" title="Tour 360° — Nova Residence 135" allow="fullscreen; gyroscope; accelerometer" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="lista" aria-labelledby="tit-lista">
+    <div class="wrap">
+      <h2 id="tit-lista">Todos os <span class="ai">tours</span></h2>
+      <ul class="grade" id="grade"></ul>
+    </div>
+  </section>
+
+  <section class="chamada">
+    <div class="wrap">
+      <div class="caixa">
+        <div>
+          <h2>O próximo pode ser <span class="ai">o seu.</span></h2>
+          <p>Orçamento no WhatsApp ou no direct do Instagram.</p>
+        </div>
+        <a class="btn" href="https://wa.me/5517997840585?text=Ol%C3%A1!%20Vi%20o%20portf%C3%B3lio%20e%20quero%20um%20or%C3%A7amento%20de%20tour%20360%C2%B0." target="_blank" rel="noopener">WhatsApp (17) 99784-0585</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© EntraAí 360 · São José do Rio Preto e região</span>
+    <span><a href="https://instagram.com/entraai360" target="_blank" rel="noopener">Instagram</a> · <a href="https://wa.me/5517997840585" target="_blank" rel="noopener">WhatsApp</a></span>
+  </div>
+</footer>
+
+<script>
+// Para adicionar um tour novo: copie um item, troque os dados e gere a capa em capas/<pasta>.jpg
+const tours = [
+  {pasta:"nova-residence-135", nome:"Nova Residence 135", tipo:"Apartamento", selo:"Novo",
+   comodos:["Entrada","Sala (2 vistas)","Corredor","Quarto hóspede","Banheiro","Quarto suíte"], ambientes:7},
+  {pasta:"ap103-torre1", nome:"Ap 103 · Torre 1", tipo:"Apartamento decorado",
+   comodos:["Entrada","Cozinha","Sala","Varanda","Hall","Quarto hóspede","Banheiro hóspede","Quarto suíte","Banheiro suíte"], ambientes:9}
+];
+
+const grade = document.getElementById("grade"), tela = document.getElementById("tela");
+const titulo = document.getElementById("tit-player"), sub = document.getElementById("sub-player"), cheia = document.getElementById("tela-cheia");
+function mostra(t, rolar){
+  const url = "../tours/" + t.pasta + "/";
+  if (!tela.src.endsWith(url.slice(2))) tela.src = url;
+  tela.title = "Tour 360° — " + t.nome;
+  titulo.textContent = t.nome;
+  sub.textContent = t.tipo + " · " + t.ambientes + " ambientes";
+  cheia.href = url;
+  grade.querySelectorAll(".imovel").forEach(li => li.dataset.ativo = li.dataset.pasta === t.pasta);
+  try { history.replaceState(null, "", "#" + t.pasta); } catch(e) {}
+  if (rolar) document.querySelector(".player").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+}
+for (const t of tours) {
+  const li = document.createElement("li");
+  li.className = "imovel"; li.dataset.pasta = t.pasta;
+  li.innerHTML =
+    '<div class="capa"><img src="capas/' + t.pasta + '.jpg" alt="" loading="lazy">' + (t.selo ? '<span>' + t.selo + '</span>' : '') + '</div>' +
+    '<div class="corpo"><h3>' + t.nome + '</h3>' +
+    '<p class="info">' + t.tipo + ' · ' + t.ambientes + ' ambientes</p>' +
+    '<ul class="comodos">' + t.comodos.map(c => '<li>' + c + '</li>').join("") + '</ul>' +
+    '<div class="acoes"><button class="btn" type="button">Entrar no tour</button>' +
+    '<a class="btn claro" href="../tours/' + t.pasta + '/" target="_blank" rel="noopener">Tela cheia</a></div></div>';
+  li.querySelector("button").addEventListener("click", () => mostra(t, true));
+  grade.appendChild(li);
+}
+const inicial = tours.find(t => t.pasta === location.hash.slice(1)) || tours[0];
+mostra(inicial, false);
+</script>
+</body>
+</html>
