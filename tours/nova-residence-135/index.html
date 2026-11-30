@@ -1,0 +1,233 @@
+<meta charset="utf-8">
+<title>Nova Residence 135 | EntraAí 360</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+<style>
+:root{
+  --telha:#B5471F; --grafite:#22252A; --cal:#F5EFE6; --madeira:#8A5A36; --jardim:#3F5B45;
+  --veu:rgba(34,37,42,.6); --veu-forte:rgba(34,37,42,.9);
+  --f-marca:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-texto:"Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+html,body{height:100%}
+body{margin:0;background:var(--grafite);color:var(--cal);font-family:var(--f-texto);overflow:hidden;-webkit-tap-highlight-color:transparent}
+#pano{position:fixed;inset:0}
+
+/* Pannellum: só o essencial */
+.pnlm-container{position:relative;width:100%;height:100%;overflow:hidden;cursor:grab;outline:0;touch-action:none;background:var(--grafite)}
+.pnlm-container.pnlm-grabbing{cursor:grabbing}
+.pnlm-ui,.pnlm-render-container,.pnlm-dragfix{position:absolute;inset:0;width:100%;height:100%}
+.pnlm-ui{z-index:1}
+.pnlm-render-container{cursor:inherit}
+.pnlm-hotspot-base{position:absolute;visibility:hidden;top:0;z-index:1}
+.pnlm-load-box,.pnlm-about-msg,.pnlm-panorama-info,.pnlm-controls-container,.pnlm-orientation-button,.pnlm-compass,.pnlm-info-box,.pnlm-load-button{display:none!important}
+.pnlm-error-msg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;background:var(--veu-forte);padding:24px}
+
+/* Pontos de navegação: pequenos, translúcidos, e SÓ o disco recebe toque.
+   Sem área invisível, sem 3D, rótulo não clicável. */
+.porta,.aviso{width:0;height:0;pointer-events:none}
+.porta.longe,.aviso.longe{display:none}
+.porta .alvo{position:absolute;left:-18px;top:-11px;width:36px;height:22px;border-radius:50%;pointer-events:auto;cursor:pointer;
+  background:rgba(181,71,31,.5);border:1.5px solid rgba(245,239,230,.85);box-shadow:0 2px 8px rgba(0,0,0,.25);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:grid;place-items:center;transition:background .2s,transform .2s}
+.porta .alvo svg{width:13px;height:13px;transform:scaleY(.75);opacity:.95}
+.porta .alvo:hover,.porta:focus-visible .alvo{background:rgba(181,71,31,.85)}
+.porta .alvo.toque{background:rgba(181,71,31,.95);transform:scale(.92)}
+.porta .rotulo{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;
+  background:rgba(34,37,42,.5);color:var(--cal);font:600 11px/1 var(--f-texto);padding:5px 8px;border-radius:999px;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+
+/* Ponto de informação (porta fechada) */
+.aviso .alvo{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;pointer-events:auto;cursor:pointer;
+  background:rgba(63,91,69,.6);border:1.5px solid rgba(245,239,230,.9);box-shadow:0 2px 8px rgba(0,0,0,.25);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:grid;place-items:center;
+  color:var(--cal);font:700 15px/1 Georgia, serif;font-style:italic}
+.aviso .alvo:hover,.aviso:focus-visible .alvo{background:rgba(63,91,69,.9)}
+.aviso .alvo::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid rgba(245,239,230,.7);opacity:0;pointer-events:none;animation:pulso 2.6s ease-out infinite}
+@keyframes pulso{0%{transform:scale(.85);opacity:.6}100%{transform:scale(1.35);opacity:0}}
+
+/* Cartão de informação */
+.cartao-fundo{position:fixed;inset:0;z-index:20;background:rgba(20,22,25,.45);display:none;align-items:center;justify-content:center;padding:16px}
+.cartao-fundo.aberto{display:flex}
+.cartao{max-width:340px;width:100%;background:var(--cal);color:var(--grafite);border-radius:16px;padding:20px 20px 18px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.cartao .selo{display:inline-flex;align-items:center;gap:6px;background:rgba(63,91,69,.12);color:var(--jardim);font:700 12px/1 var(--f-texto);padding:6px 10px;border-radius:999px}
+.cartao .selo::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--jardim)}
+.cartao h2{font:800 21px/1.15 var(--f-marca);margin:12px 0 8px}
+.cartao p{font:400 15px/1.5 var(--f-texto);margin:0 0 10px;color:#4A4640}
+.cartao button{margin-top:6px;width:100%;border:0;border-radius:10px;background:var(--telha);color:var(--cal);font:700 15px/1 var(--f-texto);padding:13px;cursor:pointer}
+.cartao button:focus-visible{outline:2px solid var(--grafite);outline-offset:2px}
+
+/* Topo */
+.topo{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:28px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background:linear-gradient(rgba(34,37,42,.65),transparent);pointer-events:none}
+.marca{display:flex;align-items:center;gap:10px;font:800 20px/1 var(--f-marca);letter-spacing:-.01em}
+.marca svg{width:30px;height:30px;flex:none}
+.marca b{color:#E07A4F;font-weight:800}
+.imovel{text-align:right;min-width:0;overflow:hidden}
+.imovel strong,.imovel span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:400px){.marca{font-size:17px}.marca svg{width:26px;height:26px}.imovel strong{font-size:14px}}
+.imovel strong{display:block;font:600 15px/1.2 var(--f-marca)}
+.imovel span{font-size:12px;opacity:.85}
+
+/* Cômodos */
+.comodos{position:fixed;left:0;right:0;bottom:0;z-index:5;
+  padding-top:18px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background:linear-gradient(transparent,rgba(34,37,42,.55))}
+.trilho{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;justify-content:safe center}
+.trilho::-webkit-scrollbar{display:none}
+.trilho button{flex:none;border:1px solid rgba(245,239,230,.22);background:var(--veu);color:var(--cal);
+  font:500 13px/1 var(--f-texto);padding:9px 13px;border-radius:999px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.trilho button:focus-visible{outline:2px solid var(--cal);outline-offset:2px}
+.trilho button[aria-current="true"]{background:rgba(181,71,31,.85);border-color:transparent;font-weight:700}
+
+.dica{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;background:var(--veu-forte);
+  padding:12px 18px;border-radius:12px;font-size:14px;pointer-events:none;transition:opacity .6s;text-align:center;max-width:calc(100% - 48px)}
+.dica.some{opacity:0}
+@media (prefers-reduced-motion:reduce){.aviso .alvo::after{animation:none}.dica{transition:none}}
+</style>
+
+<div id="pano" aria-label="Tour 360° do imóvel"></div>
+
+<header class="topo">
+  <div class="marca">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 58V18a10 10 0 0 1 10-10h16a10 10 0 0 1 10 10v40" fill="none" stroke="#F5EFE6" stroke-width="5" stroke-linecap="round"/><path d="M33 22l17-6v38l-17 4z" fill="#E07B50"/><circle cx="37.5" cy="39" r="2.3" fill="#22252A"/></svg>
+    <span>Entra<b>Aí</b> 360</span>
+  </div>
+  <div class="imovel"><strong>Nova Residence 135</strong><span id="atual">Entrada</span></div>
+</header>
+
+<div class="dica" id="dica">Arraste para olhar em volta · toque nos pontos do chão para andar</div>
+
+<div class="cartao-fundo" id="cartao" role="dialog" aria-modal="true" aria-labelledby="cartao-titulo">
+  <div class="cartao">
+    <span class="selo">Últimos retoques</span>
+    <h2 id="cartao-titulo">Banheiro da suíte</h2>
+    <p>Este banheiro está recebendo os acabamentos finais para ficar impecável.</p>
+    <p>Ele será entregue revisado e pronto para uso antes da sua mudança. É só chegar e aproveitar.</p>
+    <button type="button" id="fecha-cartao">Entendi</button>
+  </div>
+</div>
+
+<nav class="comodos" aria-label="Cômodos"><div class="trilho" id="trilho"></div></nav>
+
+<script>
+// [destino, yaw, texto, pitch (no chão)]
+const cenas = {
+  "entrada":        {nome:"Entrada",         yaw:-10,  liga:[["sala-1",-9,"Sala · vista 1",-31],["sala-2",-36,"Sala · vista 2",-21],["corredor",-114,"Corredor",-22]]},
+  "sala-1":         {nome:"Sala · vista 1",  yaw:0,    liga:[["corredor",150,"Corredor",-16],["entrada",118,"Entrada",-21],["sala-2",-62,"Sala · vista 2",-42]]},
+  "sala-2":         {nome:"Sala · vista 2",  yaw:-15,  liga:[["entrada",120,"Entrada",-13],["sala-1",95,"Sala · vista 1",-31]]},
+  "corredor":       {nome:"Corredor",        yaw:-10,  liga:[["sala-1",90,"Sala",-19],["quarto-hospede",21,"Quarto hóspede",-30],["banheiro",-43,"Banheiro",-36],["quarto-suite",-89,"Quarto suíte",-27]]},
+  "quarto-hospede": {nome:"Quarto hóspede",  yaw:-20,  liga:[["corredor",31,"Corredor",-31]]},
+  "banheiro":       {nome:"Banheiro",        yaw:-30,  liga:[["corredor",153,"Corredor",-38]]},
+  "quarto-suite":   {nome:"Quarto suíte",    yaw:-80,  liga:[["corredor",-57,"Corredor",-31]],
+                     info:[{yaw:-136, pitch:-6, texto:"Banheiro da suíte: saiba mais"}]}
+};
+const seta = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l7 8h-4v8H9v-8H5z" fill="#F5EFE6"/></svg>';
+const marcadores = [];
+
+// Toque "de verdade": dedo desce e sobe no próprio ponto, sem arrastar, em menos de 0,7 s.
+// Arrastar a tela começando em cima de um ponto NÃO troca de cômodo.
+function toqueSeguro(el, acao){
+  let x0 = 0, y0 = 0, t0 = 0, ativo = false;
+  el.addEventListener("pointerdown", e => { ativo = true; x0 = e.clientX; y0 = e.clientY; t0 = performance.now(); el.classList.add("toque"); });
+  const solta = () => { ativo = false; el.classList.remove("toque"); };
+  el.addEventListener("pointerup", e => {
+    const ok = ativo && Math.hypot(e.clientX - x0, e.clientY - y0) < 10 && performance.now() - t0 < 700;
+    solta(); if (ok) { e.preventDefault(); e.stopPropagation(); acao(); }
+  });
+  el.addEventListener("pointercancel", solta); el.addEventListener("pointerleave", solta);
+  el.addEventListener("click", e => e.stopPropagation());
+}
+
+function criaPorta(div, d){
+  marcadores.push({div, yaw: d.yaw, pitch: d.pitch, cena: d.cena});
+  div.classList.add("porta");
+  div.innerHTML = '<span class="alvo" role="button" tabindex="0" aria-label="Ir para ' + d.texto + '">' + seta + '</span><span class="rotulo" aria-hidden="true">' + d.texto + '</span>';
+  const alvo = div.firstChild, vai = () => viewer.loadScene(d.alvo);
+  toqueSeguro(alvo, vai);
+  alvo.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); vai(); } });
+}
+function criaAviso(div, d){
+  marcadores.push({div, yaw: d.yaw, pitch: d.pitch, cena: d.cena});
+  div.classList.add("aviso");
+  div.innerHTML = '<span class="alvo" role="button" tabindex="0" aria-label="' + d.texto + '">i</span>';
+  const alvo = div.firstChild;
+  toqueSeguro(alvo, abreCartao);
+  alvo.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abreCartao(); } });
+}
+
+const scenes = {};
+for (const [id, c] of Object.entries(cenas)) {
+  const hotSpots = c.liga.map(([alvo, yaw, texto, pitch = -28]) => ({
+    pitch, yaw, type: "info", cssClass: "porta",
+    createTooltipFunc: criaPorta, createTooltipArgs: {texto, alvo, yaw, pitch, cena: id}
+  }));
+  for (const i of (c.info || [])) hotSpots.push({
+    pitch: i.pitch, yaw: i.yaw, type: "info", cssClass: "aviso",
+    createTooltipFunc: criaAviso, createTooltipArgs: {texto: i.texto, yaw: i.yaw, pitch: i.pitch, cena: id}
+  });
+  scenes[id] = {type: "cubemap", cubeMap: ["f","r","b","l","u","d"].map(f => "img/" + id + "/" + f + ".jpg"), yaw: c.yaw, pitch: -12, hotSpots};
+}
+
+// Esconde (display:none) os pontos fora do campo de visão
+const rad = Math.PI / 180;
+function direcao(yaw, pitch){ return [Math.cos(pitch*rad)*Math.sin(yaw*rad), Math.sin(pitch*rad), Math.cos(pitch*rad)*Math.cos(yaw*rad)]; }
+function vigia(){
+  if (typeof viewer !== "undefined" && viewer.getScene) {
+    const cena = viewer.getScene(), v = direcao(viewer.getYaw(), viewer.getPitch());
+    const limite = Math.cos(Math.min(80, viewer.getHfov() * 0.62) * rad);
+    for (const m of marcadores) {
+      const h = direcao(m.yaw, m.pitch);
+      m.div.classList.toggle("longe", m.cena !== cena || (v[0]*h[0] + v[1]*h[1] + v[2]*h[2]) < limite);
+    }
+  }
+  requestAnimationFrame(vigia);
+}
+requestAnimationFrame(vigia);
+
+// Chão e teto: 90% visíveis (bordas da vista até ±81°)
+const inicio = (location.hash.slice(1) in cenas) ? location.hash.slice(1) : "entrada";
+const viewer = pannellum.viewer("pano", {
+  default: {firstScene: inicio, sceneFadeDuration: 700, autoLoad: true,
+            hfov: 100, minHfov: 50, maxHfov: 110, maxPitch: 81, minPitch: -81,
+            showControls: false, compass: false, autoRotate: -1.5, autoRotateInactivityDelay: 10000},
+  scenes
+});
+
+// Cartão do banheiro da suíte
+const cartao = document.getElementById("cartao"), fecha = document.getElementById("fecha-cartao");
+let focoAntes = null;
+function abreCartao(){ focoAntes = document.activeElement; cartao.classList.add("aberto"); fecha.focus(); viewer.stopAutoRotate && viewer.stopAutoRotate(); }
+function fechaCartao(){ cartao.classList.remove("aberto"); if (focoAntes) focoAntes.focus(); }
+fecha.addEventListener("click", fechaCartao);
+cartao.addEventListener("click", e => { if (e.target === cartao) fechaCartao(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && cartao.classList.contains("aberto")) fechaCartao(); });
+
+// Barra de cômodos
+const trilho = document.getElementById("trilho"), atual = document.getElementById("atual");
+for (const [id, c] of Object.entries(cenas)) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = c.nome; b.dataset.id = id;
+  b.onclick = () => { if (viewer.getScene() !== id) viewer.loadScene(id); };
+  trilho.appendChild(b);
+}
+function marca(){
+  const id = viewer.getScene();
+  atual.textContent = cenas[id].nome;
+  trilho.querySelectorAll("button").forEach(b => {
+    const on = b.dataset.id === id; b.setAttribute("aria-current", on);
+    if (on) b.scrollIntoView({inline:"center", block:"nearest", behavior:"smooth"});
+  });
+}
+viewer.on("load", marca); viewer.on("scenechange", () => setTimeout(marca, 60));
+const dica = document.getElementById("dica");
+const esconde = () => dica.classList.add("some");
+viewer.on("mousedown", esconde); viewer.on("touchstart", esconde); setTimeout(esconde, 6000);
+</script>
