@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ap 103 Torre 1 | EntraAí 360</title>
+<title>Residencial Alto Rio Preto Ap 103 | EntraAí 360</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
@@ -55,7 +55,8 @@ body{margin:0;background:var(--grafite);color:var(--cal);font-family:var(--f-tex
 .marca{display:flex;align-items:center;gap:10px;font:800 20px/1 var(--f-marca);letter-spacing:-.01em}
 .marca svg{width:30px;height:30px;flex:none}
 .marca b{color:var(--telha);font-weight:800}
-.imovel{text-align:right;min-width:0}
+.imovel{text-align:right;min-width:0;max-width:58vw}
+@media (max-width:400px){.marca{font-size:17px}.marca svg{width:26px;height:26px}.imovel strong{font-size:13.5px}}
 .imovel strong{display:block;font:600 15px/1.2 var(--f-marca)}
 .imovel span{font-size:12px;opacity:.8}
 
@@ -84,7 +85,7 @@ body{margin:0;background:var(--grafite);color:var(--cal);font-family:var(--f-tex
     <svg viewBox="0 0 64 80" aria-hidden="true"><path d="M8 78V14Q8 6 16 6h32q8 0 8 8v64" fill="none" stroke="#F5EFE6" stroke-width="6" stroke-linecap="round"/><path d="M56 12 34 20v58l22-4z" fill="#E07A4F"/><circle cx="39" cy="48" r="2.6" fill="#22252A"/></svg>
     <span>Entra<b>Aí</b> 360</span>
   </div>
-  <div class="imovel"><strong>Ap 103 · Torre 1</strong><span id="atual">Entrada</span></div>
+  <div class="imovel"><strong>Residencial Alto Rio Preto Ap 103</strong><span id="atual">Entrada</span></div>
 </header>
 
 <div class="dica" id="dica">Arraste para olhar em volta · use dois dedos para zoom</div>
