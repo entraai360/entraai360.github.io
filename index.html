@@ -43,7 +43,7 @@ h1,h2,h3{font-family:var(--f-marca);line-height:1.08;letter-spacing:-.02em;margi
 .btn.claro{background:transparent;color:var(--grafite);box-shadow:inset 0 0 0 2px var(--grafite)}
 .btn.claro:hover{background:var(--grafite);color:var(--cal)}
 .btn svg{width:18px;height:18px}
-@media (max-width:720px){.menu a:not(.btn){display:none}.topo .btn{padding:10px 16px}}
+@media (max-width:720px){.menu a:not(.btn):not(.fixo){display:none}.topo .btn{padding:10px 16px}.menu{gap:14px}}
 
 /* Abertura */
 .abertura{padding:64px 0 40px}
@@ -119,6 +119,7 @@ footer a:hover{color:var(--telha)}
     </a>
     <nav class="menu" aria-label="Principal">
       <a href="#tour">Tour</a>
+      <a class="fixo" href="portfolio/">Portfólio</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#para-quem">Para quem</a>
       <a class="btn" href="https://wa.me/5517997840585?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20tour%20360%C2%B0." target="_blank" rel="noopener">Pedir orçamento</a>
@@ -158,6 +159,7 @@ footer a:hover{color:var(--telha)}
         <iframe src="tours/ap103-torre1/" title="Tour 360° do Apartamento 103, Torre 1" loading="lazy" allow="fullscreen; gyroscope; accelerometer" allowfullscreen></iframe>
       </div>
       <div class="dicas"><span>Arraste para olhar em volta</span><span>Toque nas setas do chão para andar</span><span>Use a barra de cômodos para pular direto</span></div>
+      <p style="margin:22px 0 0"><a class="btn" href="portfolio/">Ver todos os tours do portfólio</a></p>
     </div>
   </section>
 
